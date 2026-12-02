@@ -8,6 +8,7 @@
 <meta property="og:title" content="Paesi Vivi">
 <meta property="og:description" content="Paesi Vivi: segnalazioni anonime per i paesi. Chi vede un problema lo segnala dal telefono in un minuto; chi gestisce il paese lo riceve sulla mappa, senza doppioni e con una scadenza.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://thewhiterabbitm.github.io/paesi-vivi/">
 <meta property="og:image" content="https://thewhiterabbitm.github.io/paesi-vivi/anteprima.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,11 +18,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
 <style>
-/* Layout: una griglia a due colonne su bordi comuni; ogni sezione sta in uno schermo; le schermate vere sono la prova */
+/* Layout: una griglia a bordi comuni; ogni sezione risponde a una domanda di chi amministra; le schermate vere sono la prova */
 :root {
   --sfondo: #eef1ec;
   --carta: #ffffff;
-  --campo: #f2f4f0;
+  --campo: #e4e8e1;
   --inchiostro: #0f1a14;
   --testo: #2a332d;
   --tenue: #5d675f;
@@ -29,38 +30,41 @@
   --lime: #c6f16d;
   --contorno-img: rgba(15, 26, 20, .1);
   --ombra: 0 1px 2px rgba(15, 26, 20, .06), 0 10px 30px rgba(15, 26, 20, .08);
+  --scelto-fondo: #0f1a14; --scelto-testo: #ffffff;
+  --simbolo-fondo: #0f1a14; --simbolo-segno: #ffffff; --simbolo-punto: #c6f16d;
   --font: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
   --foglio: cubic-bezier(.32, .72, 0, 1);
-  --simbolo-fondo: #0f1a14; --simbolo-segno: #ffffff; --simbolo-punto: #c6f16d;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --sfondo: #0e1511; --carta: #161f19; --campo: #1c251f; --inchiostro: #eef3ed; --testo: #d5ddd6;
+    --sfondo: #0e1511; --carta: #161f19; --campo: #1f2a23; --inchiostro: #eef3ed; --testo: #d5ddd6;
     --tenue: #9aa69e; --linea: rgba(238, 243, 237, .12); --contorno-img: rgba(255, 255, 255, .1);
     --ombra: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .35); color-scheme: dark;
+    --scelto-fondo: #c6f16d; --scelto-testo: #0f1a14;
     --simbolo-fondo: #c6f16d; --simbolo-segno: #0f1a14; --simbolo-punto: #c6f16d;
   }
 }
 :root[data-theme="dark"] {
-  --sfondo: #0e1511; --carta: #161f19; --campo: #1c251f; --inchiostro: #eef3ed; --testo: #d5ddd6;
+  --sfondo: #0e1511; --carta: #161f19; --campo: #1f2a23; --inchiostro: #eef3ed; --testo: #d5ddd6;
   --tenue: #9aa69e; --linea: rgba(238, 243, 237, .12); --contorno-img: rgba(255, 255, 255, .1);
   --ombra: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .35); color-scheme: dark;
-    --simbolo-fondo: #c6f16d; --simbolo-segno: #0f1a14; --simbolo-punto: #c6f16d;
+  --scelto-fondo: #c6f16d; --scelto-testo: #0f1a14;
+  --simbolo-fondo: #c6f16d; --simbolo-segno: #0f1a14; --simbolo-punto: #c6f16d;
 }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--sfondo); color: var(--testo); font-family: var(--font); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 .riga { max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
-h1, h2 { color: var(--inchiostro); font-weight: 600; letter-spacing: -.025em; line-height: 1.05; text-wrap: balance; margin: 0; }
+h1, h2, h3 { color: var(--inchiostro); font-weight: 600; letter-spacing: -.025em; line-height: 1.08; text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(42px, 6vw, 72px); }
 h2 { font-size: clamp(30px, 3.6vw, 42px); }
+h3 { font-size: 20px; letter-spacing: -.01em; line-height: 1.25; }
 p { margin: 0; text-wrap: pretty; }
 a { color: var(--inchiostro); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-a:focus-visible { outline: 3px solid var(--inchiostro); outline-offset: 3px; border-radius: 4px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, .ingrandibile:focus-visible { outline: 3px solid var(--inchiostro); outline-offset: 3px; border-radius: 6px; }
 .testo { display: grid; gap: 16px; max-width: 52ch; }
 .testo p { color: var(--tenue); }
-.testo strong { color: var(--inchiostro); font-weight: 600; }
 
-/* Barra in alto: il marchio come nell'app */
 .barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 24px; }
 .marchio { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
 .simbolo { width: 40px; height: 40px; border-radius: 50%; background: var(--simbolo-fondo); display: grid; place-items: center; flex: none; }
@@ -73,35 +77,53 @@ a:focus-visible { outline: 3px solid var(--inchiostro); outline-offset: 3px; bor
 .barra nav a { text-decoration: none; color: var(--tenue); padding-block: 10px; }
 .barra nav a:hover { color: var(--inchiostro); }
 
-/* Telefono: lo schermo vero con un bordo sottile, senza cornici finte */
 .schermo { position: relative; border-radius: 34px; overflow: hidden; background: #eef1ec; box-shadow: var(--ombra); outline: 1px solid var(--contorno-img); outline-offset: -1px; aspect-ratio: 390 / 844; }
 .schermo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .largo { border-radius: 16px; overflow: hidden; box-shadow: var(--ombra); outline: 1px solid var(--contorno-img); outline-offset: -1px; background: var(--carta); }
-.largo img { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 900; }
+.largo img { display: block; width: 100%; height: auto; }
 
-/* Apertura */
 .apertura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 64px; align-items: center; padding-block: 40px 96px; }
 .apertura .testo { max-width: 34rem; gap: 24px; }
 .apertura .testo p { font-size: 19px; }
 .fatto { font-size: 15px; color: var(--tenue); padding-top: 20px; border-top: 1px solid var(--linea); }
-
 /* Il momento della pagina: il foglio "qui vicino" sale sulla mappa, come nell'app */
 .vivo .velo { clip-path: inset(0 0 46% 0); opacity: 0; animation: velo 300ms ease-out 1100ms forwards; }
 .vivo .foglio { clip-path: inset(54% 0 0 0); transform: translateY(46%); animation: sale 520ms var(--foglio) 1100ms forwards; }
 @keyframes velo { to { opacity: 1; } }
 @keyframes sale { to { transform: translateY(0); } }
-@media (prefers-reduced-motion: reduce) {
-  .vivo .velo { animation: none; opacity: 1; }
-  .vivo .foglio { animation: none; transform: none; }
-}
 
-section { padding-block: 96px; border-top: 1px solid var(--linea); }
+section { padding-block: 96px; border-top: 1px solid var(--linea); scroll-margin-top: 8px; }
 .intestazione { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; margin-bottom: 48px; }
 
-/* Quattro schermi in fila, dritti, stessa misura */
-.fila { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+/* Come funziona: una sequenza vera, quindi numerata */
+.passaggi { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; counter-reset: s; }
+.passaggi li { counter-increment: s; display: grid; gap: 16px; align-content: start; }
+.passaggi .cornice { height: 380px; border-radius: 20px; background: var(--campo); display: grid; place-items: center; padding: 20px; overflow: hidden; }
+.passaggi .cornice .schermo { height: 100%; width: auto; border-radius: 22px; }
+.passaggi .cornice .largo { width: 100%; border-radius: 10px; }
+.passaggi h3::before { content: counter(s) ". "; color: var(--tenue); }
+.passaggi p { color: var(--tenue); font-size: 16px; }
 
-/* Pannello */
+/* Tutte le funzioni: si sceglie a sinistra, si guarda a destra */
+.gruppi { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.gruppi button { min-height: 44px; padding: 0 18px; border: 1px solid var(--linea); border-radius: 999px; background: transparent; color: var(--testo); font: inherit; font-weight: 500; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 150ms ease; }
+.gruppi button span { color: var(--tenue); font-variant-numeric: tabular-nums; margin-left: 6px; }
+.gruppi button[aria-pressed="true"] { background: var(--scelto-fondo); color: var(--scelto-testo); border-color: transparent; }
+.gruppi button[aria-pressed="true"] span { color: inherit; opacity: .7; }
+.gruppi button:active { transform: scale(.96); }
+.esplora { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.elenco-funzioni { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.elenco-funzioni button { display: block; width: 100%; min-height: 44px; padding: 10px 14px; border: 0; border-radius: 12px; background: transparent; color: var(--testo); font: inherit; font-weight: 500; text-align: left; cursor: pointer; transition: background-color 150ms ease; }
+.elenco-funzioni button:hover { background: var(--campo); }
+.elenco-funzioni button[aria-pressed="true"] { background: var(--carta); color: var(--inchiostro); box-shadow: var(--ombra); }
+.vetrina { position: sticky; top: 24px; display: grid; gap: 20px; }
+.vetrina .cornice { height: 520px; border-radius: 24px; background: var(--campo); display: grid; place-items: center; padding: 28px; overflow: hidden; }
+.vetrina .cornice > div { max-height: 100%; }
+.vetrina .cornice .schermo { height: 464px; width: auto; border-radius: 26px; }
+.vetrina .cornice .largo { width: 100%; }
+.vetrina .cornice .largo img { max-height: 464px; width: 100%; object-fit: contain; object-position: top; }
+.vetrina p { color: var(--tenue); max-width: 60ch; margin-top: 8px; }
+
 .pannello { display: grid; gap: 24px; }
 .pannello .coppia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
 .soglie { overflow-x: auto; }
@@ -110,24 +132,30 @@ th, td { text-align: left; padding: 10px 16px 10px 0; border-bottom: 1px solid v
 th { font-weight: 500; color: var(--tenue); font-size: 14px; }
 td:first-child { color: var(--inchiostro); font-weight: 500; }
 
-/* Anonimato: righe etichetta e valore, come la ricevuta nell'app */
-.ricevuta { background: var(--carta); border-radius: 24px; padding: 8px 28px; box-shadow: var(--ombra); }
+.ricevuta { background: var(--carta); border-radius: 24px; padding: 8px 28px; box-shadow: var(--ombra); margin: 0; }
 .ricevuta div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--linea); }
 .ricevuta div:last-child { border-bottom: 0; }
 .ricevuta dt { color: var(--tenue); }
 .ricevuta dd { margin: 0; color: var(--inchiostro); }
 .ricevuta dd span { display: block; color: var(--tenue); font-size: 15px; margin-top: 2px; }
 
-/* Altri paesi: una sequenza vera, quindi numerata */
 .sequenza { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: s; }
 .sequenza li { counter-increment: s; border-top: 2px solid var(--inchiostro); padding-top: 16px; display: grid; gap: 6px; align-content: start; }
 .sequenza li::before { content: counter(s); font-size: 14px; font-weight: 600; color: var(--tenue); font-variant-numeric: tabular-nums; }
 .sequenza b { color: var(--inchiostro); font-weight: 600; }
 .sequenza span { color: var(--tenue); font-size: 16px; }
 
-/* Ingrandimento: le schermate si aprono a grandezza leggibile */
+/* Domande degli uffici */
+.domande { display: grid; gap: 0; border-top: 1px solid var(--linea); }
+.domande details { border-bottom: 1px solid var(--linea); }
+.domande summary { display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 64px; padding: 14px 0; cursor: pointer; list-style: none; font-size: 19px; font-weight: 500; color: var(--inchiostro); }
+.domande summary::-webkit-details-marker { display: none; }
+.domande summary::after { content: "+"; font-size: 26px; font-weight: 400; color: var(--tenue); line-height: 1; flex: none; }
+.domande details[open] summary::after { content: "–"; }
+.domande details p { color: var(--tenue); max-width: 68ch; padding: 0 0 20px; }
+.domande details p + p { margin-top: -8px; }
+
 .ingrandibile { cursor: zoom-in; }
-.ingrandibile:focus-visible { outline: 3px solid var(--inchiostro); outline-offset: 4px; }
 dialog.lente { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100dvh; }
 dialog.lente::backdrop { background: rgba(8, 12, 9, .82); }
 dialog.lente form { width: 100%; height: 100%; display: grid; place-items: center; padding: 24px; }
@@ -137,34 +165,48 @@ dialog.lente button { position: fixed; top: max(16px, env(safe-area-inset-top, 0
 footer { border-top: 1px solid var(--linea); padding-block: 40px 56px; font-size: 14px; color: var(--tenue); display: grid; gap: 8px; }
 
 @media (max-width: 900px) {
-  .apertura, .intestazione, .pannello .coppia { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .apertura, .intestazione, .pannello .coppia, .esplora { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .apertura { padding-block: 16px 64px; }
   .apertura .schermo-box { max-width: 300px; justify-self: center; width: 100%; }
-  .fila { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .passaggi { grid-template-columns: minmax(0, 1fr); }
+  .passaggi .cornice { height: 320px; }
   .sequenza { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   section { padding-block: 64px; }
   .intestazione { margin-bottom: 32px; gap: 16px; }
   .barra nav { display: none; }
+  /* Sul telefono la vetrina sta sopra l'elenco e resta in vista mentre si sceglie. */
+  .vetrina { position: sticky; top: 0; z-index: 2; order: -1; background: var(--sfondo); padding-block: 8px 12px; gap: 12px; }
+  .vetrina .cornice { height: 300px; padding: 16px; border-radius: 18px; }
+  .vetrina .cornice .schermo { height: 268px; border-radius: 16px; }
+  .vetrina .cornice .largo img { max-height: 268px; }
+  .vetrina h3 { font-size: 18px; }
+  .vetrina p { font-size: 15px; margin-top: 4px; }
 }
 @media (max-width: 520px) {
   .sequenza { grid-template-columns: minmax(0, 1fr); }
   .ricevuta { padding: 4px 20px; }
   .ricevuta div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .schermo { border-radius: 24px; }
+  .domande summary { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .vivo .velo { animation: none; opacity: 1; }
+  .vivo .foglio { animation: none; transform: none; }
 }
 </style>
 </head>
 <body>
 <header class="riga barra">
   <a class="marchio" href="#inizio" aria-label="Paesi Vivi, inizio pagina">
-    <span class="simbolo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-4.1 0-7.5 3.2-7.5 7.3 0 5.4 7.5 11.7 7.5 11.7s7.5-6.3 7.5-11.7c0-4.1-3.4-7.3-7.5-7.3z" fill="#fff"/><circle cx="12" cy="10" r="2.6" fill="#c6f16d"/></svg></span>
+    <span class="simbolo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-4.1 0-7.5 3.2-7.5 7.3 0 5.4 7.5 11.7 7.5 11.7s7.5-6.3 7.5-11.7c0-4.1-3.4-7.3-7.5-7.3z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
     <span><b>Paesi Vivi</b><small>Caselle in Pittari</small></span>
   </a>
   <nav aria-label="Sezioni">
-    <a href="#cittadini">Cittadini</a>
-    <a href="#pannello">Uffici</a>
+    <a href="#come-funziona">Come funziona</a>
+    <a href="#funzioni">Funzioni</a>
+    <a href="#pannello">Per gli uffici</a>
     <a href="#anonimato">Anonimato</a>
-    <a href="#paesi">Altri paesi</a>
+    <a href="#domande">Domande</a>
   </nav>
 </header>
 
@@ -173,31 +215,56 @@ footer { border-top: 1px solid var(--linea); padding-block: 40px 56px; font-size
     <div class="testo">
       <h1>Segnalazioni anonime per i paesi</h1>
       <p>Chi vede una buca, un lampione spento o dei rifiuti abbandonati lo segnala dal telefono in un minuto, senza dire chi è. Chi gestisce il paese riceve la segnalazione già sulla mappa, senza doppioni e con una scadenza.</p>
-      <p class="fatto">In prova a Caselle in Pittari (Salerno) da dicembre 2026. Nata da un gruppo di cittadini, lavora insieme agli uffici.</p>
+      <p class="fatto">In prova a Caselle in Pittari (Salerno) da dicembre 2026. Nata da un gruppo di cittadini, lavora insieme agli uffici e non li sostituisce.</p>
     </div>
     <div class="schermo-box">
       <div class="schermo vivo" role="img" aria-label="L'app sul telefono: la mappa del paese con i problemi segnalati; passando vicino a uno di questi sale una scheda che chiede se c'è ancora">
-        <img src="img/04-mappa.webp" width="720" height="1558" alt="">
-        <img class="velo" src="img/05-qui-vicino.webp" width="720" height="1558" alt="">
-        <img class="foglio" src="img/05-qui-vicino.webp" width="720" height="1558" alt="">
+        <img src="img/app-mappa.webp" width="720" height="1558" alt="">
+        <img class="velo" src="img/app-vicino.webp" width="720" height="1558" alt="">
+        <img class="foglio" src="img/app-vicino.webp" width="720" height="1558" alt="">
       </div>
     </div>
   </div>
 
-  <section id="cittadini" aria-labelledby="t-cittadini">
+  <section id="come-funziona" aria-labelledby="t-come">
     <div class="riga">
       <div class="intestazione">
-        <h2 id="t-cittadini">Per chi abita in paese</h2>
-        <div class="testo">
-          <p>Si sceglie il tipo di problema, si indica il punto sulla mappa e si scrivono due righe. Se lo stesso problema è già segnalato lì vicino, l'app propone di confermarlo invece di aggiungerne un altro.</p>
-          <p>Alla fine arriva un codice: serve a leggere lo stato e la risposta di chi se ne occupa. Passando vicino a un problema aperto, l'app chiede se c'è ancora.</p>
-        </div>
+        <h2 id="t-come">Come funziona</h2>
+        <div class="testo"><p>Tre passaggi, dal problema visto per strada alla risposta dell'ufficio. Il cittadino non crea un account e l'ufficio non installa nulla: basta un browser.</p></div>
       </div>
-      <div class="fila">
-        <div class="schermo"><img src="img/06-categoria.webp" width="720" height="1558" loading="lazy" alt="Scelta del tipo di problema tra dieci categorie"></div>
-        <div class="schermo"><img src="img/07-gia-segnalato.webp" width="720" height="1558" loading="lazy" alt="Lo stesso problema è già segnalato a circa 16 metri: pulsante È questo"></div>
-        <div class="schermo"><img src="img/09-punto.webp" width="720" height="1558" loading="lazy" alt="La mappa da spostare sotto il segnaposto per indicare il punto"></div>
-        <div class="schermo"><img src="img/11-inviata.webp" width="720" height="1558" loading="lazy" alt="Segnalazione inviata: categoria, luogo e il codice per seguirla"></div>
+      <ol class="passaggi">
+        <li>
+          <div class="cornice"><div class="schermo ingrandibile"><img src="img/app-descrizione.webp" width="720" height="1558" loading="lazy" alt="L'app: descrizione del problema e pulsante Invia in forma anonima"></div></div>
+          <h3>Il cittadino segnala</h3>
+          <p>Sceglie il tipo di problema, può scattare una foto, indica il punto sulla mappa e scrive due righe. Si può fare solo trovandosi nel territorio comunale.</p>
+        </li>
+        <li>
+          <div class="cornice"><div class="largo ingrandibile"><img src="img/pan-coda.webp" width="1600" height="1000" loading="lazy" alt="Il pannello: elenco delle segnalazioni con riepilogo del giorno"></div></div>
+          <h3>L'ufficio riceve e lavora</h3>
+          <p>La segnalazione arriva nel pannello. Un operatore la verifica e la assegna a un ufficio o a una persona; ogni pratica ha una scadenza.</p>
+        </li>
+        <li>
+          <div class="cornice"><div class="schermo ingrandibile"><img src="img/app-codice.webp" width="720" height="1558" loading="lazy" alt="L'app: stato della segnalazione e risposta dell'ufficio, letti con il codice"></div></div>
+          <h3>Il cittadino segue</h3>
+          <p>Con il codice ricevuto all'invio legge lo stato e la risposta dell'ufficio. Chi passa vicino al problema può confermare se c'è ancora.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="funzioni" aria-labelledby="t-funzioni">
+    <div class="riga">
+      <div class="intestazione">
+        <h2 id="t-funzioni">Tutte le funzioni</h2>
+        <div class="testo"><p>Scegli una funzione per vedere la schermata e cosa fa. Sono tutte già in funzione nell'app e nel pannello di prova.</p></div>
+      </div>
+      <div class="gruppi" id="gruppi" role="group" aria-label="Gruppo di funzioni"></div>
+      <div class="esplora">
+        <ul class="elenco-funzioni" id="elenco-funzioni"></ul>
+        <div class="vetrina" aria-live="polite">
+          <div class="cornice"><div id="vetrina-box" class="schermo ingrandibile"><img id="vetrina-img" src="img/app-categoria.webp" alt="Scelta del tipo di problema tra dieci categorie"></div></div>
+          <div><h3 id="vetrina-titolo">Segnalazione in quattro passi</h3><p id="vetrina-testo">Tipo di problema, foto, punto sulla mappa e due righe di descrizione. Nessun modulo da compilare e nessuna registrazione.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -207,7 +274,7 @@ footer { border-top: 1px solid var(--linea); padding-block: 40px 56px; font-size
       <div class="intestazione">
         <h2 id="t-pannello">Per chi se ne occupa</h2>
         <div class="testo">
-          <p>Operatori e uffici lavorano da un pannello protetto da verifica in due passaggi. Le pratiche più vecchie salgono in cima, ognuna con il tempo che manca alla scadenza; superata la scadenza partono gli avvisi. Ogni ufficio vede solo ciò che gli è assegnato.</p>
+          <p>Operatori e uffici lavorano da un pannello protetto da verifica in due passaggi. In cima c'è il riepilogo del giorno; le pratiche più vecchie salgono per prime, ognuna con il tempo che manca alla scadenza. Superata la scadenza partono gli avvisi per email.</p>
           <div class="soglie">
             <table>
               <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Giorni dalla segnalazione prima di ogni livello di ritardo</caption>
@@ -223,24 +290,27 @@ footer { border-top: 1px solid var(--linea); padding-block: 40px 56px; font-size
         </div>
       </div>
       <div class="pannello">
-        <div class="largo"><img src="img/13-pannello-escalation.webp" width="1600" height="1000" loading="lazy" alt="Pannello, vista Escalation: in cima le segnalazioni in ritardo, ciascuna con il conto alla rovescia"></div>
+        <div class="largo ingrandibile"><img src="img/pan-coda.webp" width="1600" height="1000" loading="lazy" alt="Pannello: riepilogo del giorno, elenco delle segnalazioni con scadenze, problemi più segnalati e mappa"></div>
         <div class="coppia">
-          <div class="largo"><img src="img/14-pannello-classifica.webp" width="1600" height="1000" loading="lazy" alt="Pannello, vista Classifica: i problemi aperti ordinati per numero di persone che li hanno segnalati o confermati"></div>
-          <div class="largo"><img src="img/15-pannello-dettaglio.webp" width="1600" height="1000" loading="lazy" alt="Pannello, una pratica: descrizione, codice del cittadino, mappa, stato, priorità, ufficio e persona assegnata"></div>
+          <div class="largo ingrandibile"><img src="img/pan-escalation.webp" width="1600" height="1000" loading="lazy" alt="Pannello, Escalation: le segnalazioni in ritardo in cima, con il conto alla rovescia e la tabella delle soglie"></div>
+          <div class="largo ingrandibile"><img src="img/pan-pratica.webp" width="1600" height="1000" loading="lazy" alt="Pannello, una pratica: descrizione, codice del cittadino, mappa, stato, priorità, ufficio e persona assegnata"></div>
         </div>
       </div>
     </div>
   </section>
 
   <section id="anonimato" aria-labelledby="t-anonimato">
-    <div class="riga intestazione" style="align-items:start;margin-bottom:0">
+    <div class="riga intestazione" style="margin-bottom:0">
       <div class="testo">
         <h2 id="t-anonimato">Cosa sa l'app di chi segnala</h2>
         <p>Niente che lo identifichi. Ogni riga descrive come è costruita l'app.</p>
+        <div class="largo ingrandibile" style="margin-top:8px"><img src="img/oscuramento.webp" width="1216" height="300" loading="lazy" alt="Esempio disegnato: a sinistra un'auto con la targa leggibile, a destra la stessa foto salvata con la targa oscurata"></div>
+        <p style="font-size:15px">Esempio disegnato: la stessa foto prima e dopo il salvataggio. Il riconoscimento è automatico e può non trovare tutto, quindi le foto restano visibili solo a chi gestisce le segnalazioni.</p>
       </div>
       <dl class="ricevuta">
         <div><dt>Nome, email, telefono</dt><dd>Non richiesti<span>Nessun account e nessun cookie.</span></dd></div>
         <div><dt>Foto</dt><dd>Ricreate da zero<span>Posizione, data e modello del telefono vengono tolti sul telefono e di nuovo sul server.</span></dd></div>
+        <div><dt>Volti e targhe</dt><dd>Oscurati sul server<span>Prima del salvataggio, senza mandare la foto a servizi esterni.</span></dd></div>
         <div><dt>Posizione del telefono</dt><dd>Mai salvata<span>Serve solo a verificare, al momento dell'invio, che chi segnala sia in paese.</span></dd></div>
         <div><dt>Punto sulla mappa pubblica</dt><dd>Arrotondato a circa 20 metri<span>Il segnaposto non indica la porta di casa di nessuno.</span></dd></div>
         <div><dt>Orario di invio</dt><dd>Arrotondato all'ora<span>Non si può incrociare con altri registri.</span></dd></div>
@@ -264,30 +334,150 @@ footer { border-top: 1px solid var(--linea); padding-block: 40px 56px; font-size
       </ol>
     </div>
   </section>
+
+  <section id="domande" aria-labelledby="t-domande">
+    <div class="riga">
+      <div class="intestazione">
+        <h2 id="t-domande">Le domande degli uffici</h2>
+        <div class="testo"><p>Quelle che un'amministrazione fa per prime, con risposte brevi.</p></div>
+      </div>
+      <div class="domande">
+        <details open>
+          <summary>Le segnalazioni vanno protocollate?</summary>
+          <p>Le segnalazioni di Paesi Vivi sono anonime e informali, come una telefonata all'ufficio tecnico: non sono istanze firmate e non chiedono un atto. Per questo di norma non passano una per una dal protocollo.</p>
+          <p>Se il Comune vuole tenerne traccia formale, dal pannello scarica l'elenco completo delle segnalazioni (file CSV) e lo registra al protocollo come un unico documento, con la cadenza che preferisce. La scelta spetta al Comune, secondo il suo manuale di gestione documentale.</p>
+        </details>
+        <details>
+          <summary>Sostituisce i canali ufficiali del Comune?</summary>
+          <p>No. Affianca gli uffici: porta loro segnalazioni ordinate, localizzate e senza doppioni. Istanze, reclami formali e richieste di atti continuano a passare dai canali del Comune. Non è un servizio di emergenza: per i pericoli immediati resta il 112.</p>
+        </details>
+        <details>
+          <summary>E se qualcuno segnala cose false o offensive?</summary>
+          <p>Sulla mappa pubblica il testo di una segnalazione compare solo dopo la verifica di un operatore, che può riscriverlo in forma neutra o respingere la segnalazione. Le foto non sono mai pubbliche. Si segnala solo dal territorio comunale, con un numero massimo di segnalazioni al giorno, e le regole d'uso vietano nomi e accuse verso persone.</p>
+        </details>
+        <details>
+          <summary>Chi è il titolare dei dati?</summary>
+          <p>Chi gestisce il servizio nel paese. Se è il Comune ad adottarlo, il titolare è il Comune e va coinvolto il suo responsabile della protezione dei dati. Se lo gestisce un'associazione o un gruppo di cittadini, il titolare è quel soggetto e l'app lo dichiara nell'informativa.</p>
+        </details>
+        <details>
+          <summary>Cosa serve all'ufficio per usarlo?</summary>
+          <p>Un browser, anche dal telefono. Ogni persona ha il suo accesso con verifica in due passaggi tramite un'app di autenticazione. Servono l'elenco degli uffici con le loro email e chi fa da amministratore: uffici, persone e categorie si gestiscono dal pannello.</p>
+        </details>
+        <details>
+          <summary>Un ufficio vede le pratiche degli altri?</summary>
+          <p>No. Chi ha il ruolo "ufficio" vede solo ciò che è assegnato al suo ufficio o a lui. Operatori e amministratori vedono tutte le segnalazioni del proprio comune, e mai quelle di un altro comune.</p>
+        </details>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="riga">
   <p>Paesi Vivi non è l'app ufficiale del Comune e non è un servizio di emergenza: per pericoli immediati si chiama il 112.</p>
-  <p>Schermate dall'app vera, in una copia dimostrativa con segnalazioni d'esempio. Mappa © OpenStreetMap contributors.</p>
+  <p>Schermate dall'app vera, in una copia dimostrativa con segnalazioni e persone d'esempio. Mappa © OpenStreetMap contributors.</p>
 </footer>
+
 <dialog class="lente" id="lente" aria-label="Schermata ingrandita">
   <form method="dialog"><img alt=""><button type="submit">Chiudi</button></form>
 </dialog>
 <script>
 (() => {
-  const lente = document.getElementById('lente');
-  const grande = lente.querySelector('img');
-  document.querySelectorAll('.fila .schermo, .largo').forEach((box) => {
-    const img = box.querySelector('img');
-    box.classList.add('ingrandibile');
-    box.tabIndex = 0;
-    box.setAttribute('role', 'button');
-    box.setAttribute('aria-label', 'Ingrandisci: ' + img.alt);
-    const apri = () => { grande.src = img.currentSrc || img.src; grande.alt = img.alt; lente.showModal(); };
-    box.addEventListener('click', apri);
-    box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apri(); } });
+  // ---------- Tutte le funzioni ----------
+  const GRUPPI = [
+    ['Per i cittadini', [
+      ['Segnalazione in quattro passi', 'Tipo di problema, foto, punto sulla mappa e due righe di descrizione. Nessun modulo da compilare e nessuna registrazione.', 'app-categoria', 'Scelta del tipo di problema tra dieci categorie'],
+      ['Foto scattata al momento', 'Si scatta dall\'app o si sceglie dalla galleria, fino a tre foto. Si può anche saltare.', 'app-foto', 'Passo della foto: Scatta una foto oppure Scegli dalla galleria'],
+      ['Punto esatto sulla mappa', 'Si sposta la mappa sotto il segnaposto. Fuori dal confine del comune il pulsante non si attiva.', 'app-punto', 'La mappa da spostare sotto il segnaposto'],
+      ['Solo dal territorio comunale', 'L\'app controlla che il telefono si trovi dentro il confine ufficiale del comune. Da un paese vicino non si può segnalare.', 'app-punto', 'Il punto del problema dentro il confine comunale'],
+      ['Niente doppioni', 'Se lo stesso tipo di problema è già segnalato lì vicino, l\'app propone di confermarlo: conta come una persona in più, non come una segnalazione nuova.', 'app-doppione', 'Avviso: già segnalato a pochi metri, con il pulsante È questo'],
+      ['Codice per seguire la segnalazione', 'Dopo l\'invio il cittadino riceve un codice. Non resta sul telefono e non identifica nessuno.', 'app-inviata', 'Riepilogo dopo l\'invio con il codice'],
+      ['Stato e risposta dell\'ufficio', 'Con il codice si vede a che punto è la segnalazione e si legge la risposta di chi se ne occupa.', 'app-codice', 'Stato In lavorazione e risposta dell\'ufficio'],
+      ['Mappa dei problemi aperti', 'Tutti vedono cosa è già stato segnalato. I segnaposto vicini si raggruppano in un cerchio con il numero.', 'app-mappa', 'La mappa del paese con i problemi segnalati'],
+      ['"C\'è ancora?" passando vicino', 'Con l\'app aperta, a pochi metri da un problema compare la sua scheda. Una conferma lo fa salire nella lista dell\'ufficio; due "è sistemato" avvisano l\'operatore.', 'app-vicino', 'Scheda del problema con i pulsanti C\'è ancora e Sistemato'],
+      ['Presentazione al primo avvio', 'Tre schermate spiegano anonimato, uso della posizione e conferme. Su Android si installa come app, su iPhone si aggiunge alla schermata Home.', 'app-benvenuto', 'Prima schermata di benvenuto: Segnali. Senza dire chi sei.'],
+      ['Tema scuro', 'L\'app segue l\'impostazione del telefono, mappa compresa.', 'app-scuro', 'La schermata principale in tema scuro'],
+    ]],
+    ['Per gli uffici', [
+      ['Riepilogo del giorno', 'In cima all\'elenco: quante segnalazioni sono in ritardo, da verificare o senza assegnazione. Ogni numero porta a quelle pratiche.', 'pan-coda', 'Pannello: riepilogo del giorno ed elenco delle segnalazioni'],
+      ['Scadenze ed escalation', 'Ogni pratica ha una scadenza secondo la priorità. Le più vecchie irrisolte salgono in cima, con il tempo che manca.', 'pan-escalation', 'Pannello: segnalazioni in ritardo con il conto alla rovescia'],
+      ['Avvisi per email', 'Un riepilogo ogni ora delle nuove segnalazioni. Quando una pratica supera la scadenza vengono avvisati l\'ufficio, poi gli operatori, poi gli amministratori.', 'pan-escalation', 'Pannello: livelli di ritardo e soglie'],
+      ['Classifica dei più segnalati', 'I problemi ordinati per numero di persone: la segnalazione, i doppioni uniti e le conferme di chi passa.', 'pan-classifica', 'Pannello: problemi ordinati per numero di persone'],
+      ['Assegnazione a ufficio o persona', 'Ogni pratica si assegna a un ufficio, a una persona o a entrambi. Chi la riceve viene avvisato per email.', 'pan-pratica', 'Pannello: una pratica con ufficio e persona assegnata'],
+      ['Risposte al cittadino e note interne', 'L\'ufficio risponde al cittadino, che legge con il suo codice. Le note interne restano tra colleghi. Tutto finisce nella cronologia.', 'pan-risposte', 'Pannello: cronologia con una risposta al cittadino e una nota interna'],
+      ['Unione dei doppioni', 'Più segnalazioni dello stesso problema si uniscono in una pratica sola. Chi aveva segnalato continua a seguirla con il proprio codice.', 'pan-risposte', 'Pannello: segnalazioni unite a quella principale'],
+      ['Testo pubblico controllato', 'Sulla mappa compare solo un testo verificato dall\'operatore, che può riscriverlo togliendo nomi e dati personali.', 'pan-pratica', 'Pannello: campo Testo visibile sulla mappa'],
+      ['Ricerca ed esportazione', 'Si cerca per testo, numero o codice del cittadino. L\'elenco completo si scarica in un file CSV, ad esempio per il protocollo.', 'pan-coda', 'Pannello: barra di ricerca e pulsante Scarica CSV'],
+      ['Ruoli e accesso protetto', 'Amministratore, operatore e ufficio vedono cose diverse. Chi vede tutte le segnalazioni accede con la verifica in due passaggi. Ogni azione resta nel registro.', 'pan-persone', 'Pannello: persone, ruoli e uffici'],
+      ['Anche dal telefono', 'Il pannello funziona nel browser del telefono, per chi lavora per strada.', 'pan-telefono', 'Il pannello sullo schermo di un telefono'],
+    ]],
+    ['Anonimato e sicurezza', [
+      ['Nessun account', 'Niente nome, email o numero di telefono. Nessun cookie e nessuna statistica.', 'app-benvenuto', 'Nome non richiesto, nessun account, dati nella foto tolti'],
+      ['Foto ripulite dai dati', 'Posizione, data di scatto e modello del telefono vengono tolti sul telefono e di nuovo sul server.', 'app-foto', 'Avviso: posizione, data e modello vengono tolti dalla foto'],
+      ['Volti e targhe oscurati', 'Sul server un programma cerca volti e targhe e li oscura prima di salvare la foto, senza mandarla a servizi esterni. Può non trovarli tutti: le foto restano visibili solo agli operatori.', 'oscuramento', 'Esempio disegnato: la targa prima leggibile e poi oscurata'],
+      ['Posizione mai salvata', 'La posizione del telefono serve solo a verificare, al momento dell\'invio, che chi segnala sia in paese.', 'app-descrizione', 'Invio in forma anonima'],
+      ['Punto arrotondato sulla mappa', 'Sulla mappa pubblica il segnaposto è spostato su una griglia di circa 20 metri: non indica la porta di casa di nessuno.', 'app-mappa', 'I segnaposto sulla mappa pubblica'],
+      ['Limiti contro gli abusi', 'Un numero massimo di segnalazioni al giorno e conferme valide solo da vicino, una volta al giorno per problema.', 'app-vicino', 'Conferma di un problema da vicino'],
+    ]],
+    ['Per più comuni', [
+      ['Un\'app per tutti i paesi', 'Con più paesi attivi l\'app chiede qual è il proprio. Un link o un QR code per paese lo sceglie da solo.', 'app-paese', 'Scelta del paese tra quelli attivi'],
+      ['Attivazione controllata', 'Un comune aggiunto resta spento finché il responsabile del progetto non lo attiva. Si può sospendere in ogni momento, senza perdere i dati.', 'pan-comuni', 'Pannello: elenco dei comuni con Attiva e Sospendi'],
+      ['Dati separati per comune', 'Uffici, persone e segnalazioni di un comune non sono visibili agli altri. La separazione è imposta anche dal database.', 'pan-comuni', 'Pannello: scheda di un comune'],
+      ['Confine ufficiale', 'Il confine di ogni comune viene da OpenStreetMap. È quello che decide a quale comune appartiene una segnalazione.', 'app-punto', 'Il punto sulla mappa dentro il confine'],
+    ]],
+  ];
+  const gruppi = document.getElementById('gruppi'), elenco = document.getElementById('elenco-funzioni');
+  const box = document.getElementById('vetrina-box'), img = document.getElementById('vetrina-img');
+  const titolo = document.getElementById('vetrina-titolo'), testo = document.getElementById('vetrina-testo');
+  const daTelefono = (f) => f.startsWith('app-') || f === 'pan-telefono';
+  let gruppo = 0;
+
+  function mostra(i) {
+    const [t, d, f, alt] = GRUPPI[gruppo][1][i];
+    elenco.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    box.className = (daTelefono(f) ? 'schermo' : 'largo') + ' ingrandibile';
+    img.src = 'img/' + f + '.webp';
+    img.alt = alt;
+    box.setAttribute('aria-label', 'Ingrandisci: ' + alt);
+    titolo.textContent = t;
+    testo.textContent = d;
+  }
+  function scegliGruppo(g) {
+    gruppo = g;
+    gruppi.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === g)));
+    elenco.textContent = '';
+    GRUPPI[g][1].forEach(([t], i) => {
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = t;
+      b.addEventListener('click', () => mostra(i));
+      li.appendChild(b);
+      elenco.appendChild(li);
+    });
+    mostra(0);
+  }
+  GRUPPI.forEach(([nome, voci], g) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.append(nome);
+    const n = document.createElement('span');
+    n.textContent = voci.length;
+    b.appendChild(n);
+    b.addEventListener('click', () => scegliGruppo(g));
+    gruppi.appendChild(b);
   });
-  // Un tocco fuori dall'immagine chiude.
+  scegliGruppo(0);
+
+  // ---------- Ingrandimento delle schermate ----------
+  const lente = document.getElementById('lente'), grande = lente.querySelector('img');
+  const apri = (b) => { const i = b.querySelector('img'); grande.src = i.currentSrc || i.src; grande.alt = i.alt; lente.showModal(); };
+  document.querySelectorAll('.ingrandibile').forEach((b) => {
+    const i = b.querySelector('img');
+    b.tabIndex = 0;
+    b.setAttribute('role', 'button');
+    if (!b.hasAttribute('aria-label')) b.setAttribute('aria-label', 'Ingrandisci: ' + i.alt);
+    b.addEventListener('click', () => apri(b));
+    b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apri(b); } });
+  });
   lente.addEventListener('click', (e) => { if (e.target !== grande) lente.close(); });
 })();
 </script>
