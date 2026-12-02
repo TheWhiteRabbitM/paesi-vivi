@@ -8,7 +8,10 @@
 <meta property="og:title" content="Paesi Vivi">
 <meta property="og:description" content="Paesi Vivi: segnalazioni anonime per i paesi. Chi vede un problema lo segnala dal telefono in un minuto; chi gestisce il paese lo riceve sulla mappa, senza doppioni e con una scadenza.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://thewhiterabbitm.github.io/paesi-vivi/img/13-pannello-escalation.webp">
+<meta property="og:image" content="https://thewhiterabbitm.github.io/paesi-vivi/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#eef1ec">
 <link rel="icon" href="icona.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -93,7 +96,7 @@ a:focus-visible { outline: 3px solid var(--inchiostro); outline-offset: 3px; bor
 }
 
 section { padding-block: 96px; border-top: 1px solid var(--linea); }
-.intestazione { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: end; margin-bottom: 48px; }
+.intestazione { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; margin-bottom: 48px; }
 
 /* Quattro schermi in fila, dritti, stessa misura */
 .fila { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
@@ -121,6 +124,15 @@ td:first-child { color: var(--inchiostro); font-weight: 500; }
 .sequenza li::before { content: counter(s); font-size: 14px; font-weight: 600; color: var(--tenue); font-variant-numeric: tabular-nums; }
 .sequenza b { color: var(--inchiostro); font-weight: 600; }
 .sequenza span { color: var(--tenue); font-size: 16px; }
+
+/* Ingrandimento: le schermate si aprono a grandezza leggibile */
+.ingrandibile { cursor: zoom-in; }
+.ingrandibile:focus-visible { outline: 3px solid var(--inchiostro); outline-offset: 4px; }
+dialog.lente { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100dvh; }
+dialog.lente::backdrop { background: rgba(8, 12, 9, .82); }
+dialog.lente form { width: 100%; height: 100%; display: grid; place-items: center; padding: 24px; }
+dialog.lente img { max-width: 100%; max-height: calc(100dvh - 96px); width: auto; height: auto; border-radius: 20px; display: block; }
+dialog.lente button { position: fixed; top: max(16px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); min-width: 44px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #fff; color: #0f1a14; font: inherit; font-weight: 500; cursor: pointer; }
 
 footer { border-top: 1px solid var(--linea); padding-block: 40px 56px; font-size: 14px; color: var(--tenue); display: grid; gap: 8px; }
 
@@ -258,5 +270,26 @@ footer { border-top: 1px solid var(--linea); padding-block: 40px 56px; font-size
   <p>Paesi Vivi non è l'app ufficiale del Comune e non è un servizio di emergenza: per pericoli immediati si chiama il 112.</p>
   <p>Schermate dall'app vera, in una copia dimostrativa con segnalazioni d'esempio. Mappa © OpenStreetMap contributors.</p>
 </footer>
+<dialog class="lente" id="lente" aria-label="Schermata ingrandita">
+  <form method="dialog"><img alt=""><button type="submit">Chiudi</button></form>
+</dialog>
+<script>
+(() => {
+  const lente = document.getElementById('lente');
+  const grande = lente.querySelector('img');
+  document.querySelectorAll('.fila .schermo, .largo').forEach((box) => {
+    const img = box.querySelector('img');
+    box.classList.add('ingrandibile');
+    box.tabIndex = 0;
+    box.setAttribute('role', 'button');
+    box.setAttribute('aria-label', 'Ingrandisci: ' + img.alt);
+    const apri = () => { grande.src = img.currentSrc || img.src; grande.alt = img.alt; lente.showModal(); };
+    box.addEventListener('click', apri);
+    box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apri(); } });
+  });
+  // Un tocco fuori dall'immagine chiude.
+  lente.addEventListener('click', (e) => { if (e.target !== grande) lente.close(); });
+})();
+</script>
 </body>
 </html>
