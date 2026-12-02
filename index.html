@@ -94,6 +94,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .ingrandibile:focu
 
 section { padding-block: 96px; border-top: 1px solid var(--linea); scroll-margin-top: 8px; }
 .intestazione { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; margin-bottom: 48px; }
+#come-funziona .intestazione { margin-bottom: 32px; }
 
 /* Come funziona: una sequenza vera, quindi numerata */
 .passaggi { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; counter-reset: s; }
@@ -103,6 +104,36 @@ section { padding-block: 96px; border-top: 1px solid var(--linea); scroll-margin
 .passaggi .cornice .largo { width: 100%; border-radius: 10px; }
 .passaggi h3::before { content: counter(s) ". "; color: var(--tenue); }
 .passaggi p { color: var(--tenue); font-size: 16px; }
+
+/* Il percorso: due dispositivi fianco a fianco; quello attivo è in primo piano, l'altro si attenua */
+.percorso { display: grid; gap: 24px; }
+.palco { display: grid; grid-template-columns: 200px 56px minmax(0, 1fr); align-items: center; padding: 28px 32px; border-radius: 28px; background: var(--campo); }
+.disp { display: grid; gap: 12px; justify-items: center; transition: opacity 500ms ease, transform 600ms var(--foglio); }
+.disp > span { font-size: 14px; color: var(--tenue); }
+.disp .schermo { width: 100%; border-radius: 26px; }
+.disp .largo { width: 100%; aspect-ratio: 1600 / 1000; position: relative; }
+.disp img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 500ms ease; }
+.disp img.su { opacity: 1; }
+.disp.attesa { opacity: .32; transform: scale(.94); }
+.filo { position: relative; height: 2px; background: repeating-linear-gradient(to right, var(--tenue) 0 4px, transparent 4px 10px); opacity: .5; }
+.filo i { position: absolute; top: -7px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(198, 241, 109, .35); opacity: 0; }
+.filo i.vai { animation: viaggio 900ms var(--foglio) forwards; }
+.filo i.torna { animation: viaggio 900ms var(--foglio) reverse forwards; }
+@keyframes viaggio { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 16px); opacity: 0; } }
+.didascalia { display: grid; gap: 6px; min-height: 118px; align-content: start; }
+.scena-n { font-size: 14px; color: var(--tenue); font-variant-numeric: tabular-nums; }
+.scena-t { font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; color: var(--inchiostro); text-wrap: balance; max-width: 30ch; }
+.scena-d { color: var(--tenue); max-width: 62ch; }
+.comandi { display: flex; align-items: center; gap: 16px; }
+.comandi > button { min-width: 96px; min-height: 44px; padding: 0 18px; border: 1px solid var(--linea); border-radius: 999px; background: transparent; color: var(--testo); font: inherit; font-weight: 500; cursor: pointer; }
+.tacche { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
+.tacche button { height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; }
+.tacche button::before { content: ""; position: absolute; left: 0; right: 0; top: 20px; height: 4px; border-radius: 4px; background: var(--linea); }
+.tacche button::after { content: ""; position: absolute; left: 0; top: 20px; height: 4px; border-radius: 4px; background: var(--inchiostro); width: 0; }
+.tacche button.fatta::after { width: 100%; }
+.tacche button.ora::after { width: 100%; transform-origin: left; animation: riempi var(--durata, 4200ms) linear forwards; }
+.percorso.fermo .tacche button.ora::after { animation-play-state: paused; }
+@keyframes riempi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* Tutte le funzioni: si sceglie a sinistra, si guarda a destra */
 .gruppi { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
@@ -139,6 +170,16 @@ td:first-child { color: var(--inchiostro); font-weight: 500; }
 .ricevuta dd { margin: 0; color: var(--inchiostro); }
 .ricevuta dd span { display: block; color: var(--tenue); font-size: 15px; margin-top: 2px; }
 
+/* Oscuramento: la stessa targa com'è nella foto scattata e com'è nella foto salvata */
+.prima-dopo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 8px 0 0; }
+.prima-dopo figure { margin: 0; display: grid; gap: 10px; justify-items: center; padding: 24px 12px 14px; border-radius: 18px; background: var(--campo); }
+.prima-dopo figcaption { font-size: 14px; color: var(--tenue); }
+.targa { display: inline-grid; grid-template-columns: 9% 1fr 9%; align-items: stretch; width: min(100%, 210px); aspect-ratio: 52 / 11; border-radius: 6px; overflow: hidden; background: #fff; box-shadow: 0 0 0 2px #0f1a14; }
+.targa i { background: #1c46b5; }
+.targa b { display: grid; place-items: center; font-size: clamp(15px, 2.2vw, 22px); font-weight: 600; letter-spacing: .08em; color: #0f1a14; white-space: nowrap; }
+.targa.oscurata { box-shadow: none; filter: blur(7px) saturate(.7); }
+.cornice-targa { display: grid; place-items: center; width: 100%; overflow: hidden; border-radius: 8px; padding: 10px 0; }
+
 .sequenza { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: s; }
 .sequenza li { counter-increment: s; border-top: 2px solid var(--inchiostro); padding-top: 16px; display: grid; gap: 6px; align-content: start; }
 .sequenza li::before { content: counter(s); font-size: 14px; font-weight: 600; color: var(--tenue); font-variant-numeric: tabular-nums; }
@@ -168,8 +209,13 @@ footer { border-top: 1px solid var(--linea); padding-block: 40px 56px; font-size
   .apertura, .intestazione, .pannello .coppia, .esplora { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .apertura { padding-block: 16px 64px; }
   .apertura .schermo-box { max-width: 300px; justify-self: center; width: 100%; }
-  .passaggi { grid-template-columns: minmax(0, 1fr); }
-  .passaggi .cornice { height: 320px; }
+  /* Sul telefono si vede un dispositivo alla volta: quello della scena in corso. */
+  .palco { grid-template-columns: minmax(0, 1fr); padding: 20px; min-height: 0; height: 430px; align-items: center; justify-items: center; }
+  .filo { display: none; }
+  .disp { grid-area: 1 / 1; width: 100%; }
+  .disp.attesa { opacity: 0; transform: scale(.96); pointer-events: none; }
+  .disp .schermo { width: auto; height: 350px; border-radius: 20px; }
+  .didascalia { min-height: 170px; }
   .sequenza { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   section { padding-block: 64px; }
   .intestazione { margin-bottom: 32px; gap: 16px; }
@@ -192,6 +238,9 @@ footer { border-top: 1px solid var(--linea); padding-block: 40px 56px; font-size
   html { scroll-behavior: auto; }
   .vivo .velo { animation: none; opacity: 1; }
   .vivo .foglio { animation: none; transform: none; }
+  .disp, .disp img { transition: none; }
+  .filo i { display: none; }
+  .tacche button.ora::after { animation: none; }
 }
 </style>
 </head>
@@ -230,25 +279,24 @@ footer { border-top: 1px solid var(--linea); padding-block: 40px 56px; font-size
     <div class="riga">
       <div class="intestazione">
         <h2 id="t-come">Come funziona</h2>
-        <div class="testo"><p>Tre passaggi, dal problema visto per strada alla risposta dell'ufficio. Il cittadino non crea un account e l'ufficio non installa nulla: basta un browser.</p></div>
+        <div class="testo"><p>Il percorso di una segnalazione, dal lampione spento visto per strada alla risposta dell'ufficio. Parte da solo: basta guardare. Il cittadino non crea un account e l'ufficio non installa nulla.</p></div>
       </div>
-      <ol class="passaggi">
-        <li>
-          <div class="cornice"><div class="schermo ingrandibile"><img src="img/app-descrizione.webp" width="720" height="1558" loading="lazy" alt="L'app: descrizione del problema e pulsante Invia in forma anonima"></div></div>
-          <h3>Il cittadino segnala</h3>
-          <p>Sceglie il tipo di problema, può scattare una foto, indica il punto sulla mappa e scrive due righe. Si può fare solo trovandosi nel territorio comunale.</p>
-        </li>
-        <li>
-          <div class="cornice"><div class="largo ingrandibile"><img src="img/pan-coda.webp" width="1600" height="1000" loading="lazy" alt="Il pannello: elenco delle segnalazioni con riepilogo del giorno"></div></div>
-          <h3>L'ufficio riceve e lavora</h3>
-          <p>La segnalazione arriva nel pannello. Un operatore la verifica e la assegna a un ufficio o a una persona; ogni pratica ha una scadenza.</p>
-        </li>
-        <li>
-          <div class="cornice"><div class="schermo ingrandibile"><img src="img/app-codice.webp" width="720" height="1558" loading="lazy" alt="L'app: stato della segnalazione e risposta dell'ufficio, letti con il codice"></div></div>
-          <h3>Il cittadino segue</h3>
-          <p>Con il codice ricevuto all'invio legge lo stato e la risposta dell'ufficio. Chi passa vicino al problema può confermare se c'è ancora.</p>
-        </li>
-      </ol>
+      <div class="percorso" id="percorso" role="group" aria-label="Il percorso di una segnalazione, in dodici scene">
+        <div class="didascalia">
+          <p class="scena-n" id="scena-n">1 di 12</p>
+          <p class="scena-t" id="scena-t" aria-live="polite">Un cittadino vede un lampione spento e apre Paesi Vivi.</p>
+          <p class="scena-d" id="scena-d">Nessun account e nessuna registrazione: l'app si apre sulla mappa del paese.</p>
+        </div>
+        <div class="palco">
+          <div class="disp tel" id="disp-tel"><div class="schermo"></div><span>Il telefono del cittadino</span></div>
+          <div class="filo" aria-hidden="true"><i id="pacchetto"></i></div>
+          <div class="disp pan" id="disp-pan"><div class="largo"></div><span>Il pannello dell'ufficio</span></div>
+        </div>
+        <div class="comandi">
+          <button type="button" id="percorso-pausa" aria-pressed="false">Pausa</button>
+          <div class="tacche" id="tacche"></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -304,8 +352,11 @@ footer { border-top: 1px solid var(--linea); padding-block: 40px 56px; font-size
       <div class="testo">
         <h2 id="t-anonimato">Cosa sa l'app di chi segnala</h2>
         <p>Niente che lo identifichi. Ogni riga descrive come è costruita l'app.</p>
-        <div class="largo ingrandibile" style="margin-top:8px"><img src="img/oscuramento.webp" width="1216" height="300" loading="lazy" alt="Esempio disegnato: a sinistra un'auto con la targa leggibile, a destra la stessa foto salvata con la targa oscurata"></div>
-        <p style="font-size:15px">Esempio disegnato: la stessa foto prima e dopo il salvataggio. Il riconoscimento è automatico e può non trovare tutto, quindi le foto restano visibili solo a chi gestisce le segnalazioni.</p>
+        <div class="prima-dopo" role="img" aria-label="Esempio: una targa leggibile nella foto scattata e la stessa targa oscurata nella foto salvata">
+          <figure><div class="cornice-targa"><span class="targa"><i></i><b>GA 472 KM</b><i></i></span></div><figcaption>Nella foto scattata</figcaption></figure>
+          <figure><div class="cornice-targa"><span class="targa oscurata" aria-hidden="true"><i></i><b>GA 472 KM</b><i></i></span></div><figcaption>Nella foto salvata</figcaption></figure>
+        </div>
+        <p style="font-size:15px">Lo stesso vale per i volti. Il riconoscimento è automatico e può non trovare tutto, quindi le foto restano visibili solo a chi gestisce le segnalazioni.</p>
       </div>
       <dl class="ricevuta">
         <div><dt>Nome, email, telefono</dt><dd>Non richiesti<span>Nessun account e nessun cookie.</span></dd></div>
@@ -345,7 +396,7 @@ footer { border-top: 1px solid var(--linea); padding-block: 40px 56px; font-size
         <details open>
           <summary>Le segnalazioni vanno protocollate?</summary>
           <p>Le segnalazioni di Paesi Vivi sono anonime e informali, come una telefonata all'ufficio tecnico: non sono istanze firmate e non chiedono un atto. Per questo di norma non passano una per una dal protocollo.</p>
-          <p>Se il Comune vuole tenerne traccia formale, dal pannello scarica l'elenco completo delle segnalazioni (file CSV) e lo registra al protocollo come un unico documento, con la cadenza che preferisce. La scelta spetta al Comune, secondo il suo manuale di gestione documentale.</p>
+          <p>Se il Comune vuole tenerne traccia formale, dal pannello scarica un riepilogo in PDF delle segnalazioni ricevute nel periodo che sceglie e lo registra al protocollo come un unico documento. Su ogni pratica può annotare il numero di protocollo. La scelta spetta al Comune, secondo il suo manuale di gestione documentale.</p>
         </details>
         <details>
           <summary>Sostituisce i canali ufficiali del Comune?</summary>
@@ -406,14 +457,15 @@ footer { border-top: 1px solid var(--linea); padding-block: 40px 56px; font-size
       ['Risposte al cittadino e note interne', 'L\'ufficio risponde al cittadino, che legge con il suo codice. Le note interne restano tra colleghi. Tutto finisce nella cronologia.', 'pan-risposte', 'Pannello: cronologia con una risposta al cittadino e una nota interna'],
       ['Unione dei doppioni', 'Più segnalazioni dello stesso problema si uniscono in una pratica sola. Chi aveva segnalato continua a seguirla con il proprio codice.', 'pan-risposte', 'Pannello: segnalazioni unite a quella principale'],
       ['Testo pubblico controllato', 'Sulla mappa compare solo un testo verificato dall\'operatore, che può riscriverlo togliendo nomi e dati personali.', 'pan-pratica', 'Pannello: campo Testo visibile sulla mappa'],
-      ['Ricerca ed esportazione', 'Si cerca per testo, numero o codice del cittadino. L\'elenco completo si scarica in un file CSV, ad esempio per il protocollo.', 'pan-coda', 'Pannello: barra di ricerca e pulsante Scarica CSV'],
+      ['Ricerca ed esportazione', 'Si cerca per testo, numero, codice del cittadino o numero di protocollo. L\'elenco completo si scarica in un file CSV.', 'pan-coda', 'Pannello: barra di ricerca e pulsante Scarica CSV'],
+      ['Riepilogo per il protocollo', 'Un PDF con tutte le segnalazioni ricevute in un periodo, da registrare al protocollo come unico documento. Su ogni pratica si può annotare il numero di protocollo.', 'pan-protocollo', 'Pannello: scelta del periodo e pulsante Scarica il PDF'],
       ['Ruoli e accesso protetto', 'Amministratore, operatore e ufficio vedono cose diverse. Chi vede tutte le segnalazioni accede con la verifica in due passaggi. Ogni azione resta nel registro.', 'pan-persone', 'Pannello: persone, ruoli e uffici'],
       ['Anche dal telefono', 'Il pannello funziona nel browser del telefono, per chi lavora per strada.', 'pan-telefono', 'Il pannello sullo schermo di un telefono'],
     ]],
     ['Anonimato e sicurezza', [
       ['Nessun account', 'Niente nome, email o numero di telefono. Nessun cookie e nessuna statistica.', 'app-benvenuto', 'Nome non richiesto, nessun account, dati nella foto tolti'],
       ['Foto ripulite dai dati', 'Posizione, data di scatto e modello del telefono vengono tolti sul telefono e di nuovo sul server.', 'app-foto', 'Avviso: posizione, data e modello vengono tolti dalla foto'],
-      ['Volti e targhe oscurati', 'Sul server un programma cerca volti e targhe e li oscura prima di salvare la foto, senza mandarla a servizi esterni. Può non trovarli tutti: le foto restano visibili solo agli operatori.', 'oscuramento', 'Esempio disegnato: la targa prima leggibile e poi oscurata'],
+      ['Volti e targhe oscurati', 'Sul server un programma cerca volti e targhe e li oscura prima di salvare la foto, senza mandarla a servizi esterni. Può non trovarli tutti: le foto restano visibili solo agli operatori.', 'oscuramento', 'Una targa leggibile nella foto scattata e oscurata nella foto salvata'],
       ['Posizione mai salvata', 'La posizione del telefono serve solo a verificare, al momento dell\'invio, che chi segnala sia in paese.', 'app-descrizione', 'Invio in forma anonima'],
       ['Punto arrotondato sulla mappa', 'Sulla mappa pubblica il segnaposto è spostato su una griglia di circa 20 metri: non indica la porta di casa di nessuno.', 'app-mappa', 'I segnaposto sulla mappa pubblica'],
       ['Limiti contro gli abusi', 'Un numero massimo di segnalazioni al giorno e conferme valide solo da vicino, una volta al giorno per problema.', 'app-vicino', 'Conferma di un problema da vicino'],
@@ -466,6 +518,91 @@ footer { border-top: 1px solid var(--linea); padding-block: 40px 56px; font-size
     gruppi.appendChild(b);
   });
   scegliGruppo(0);
+
+  // ---------- Il percorso di una segnalazione: parte da solo quando è in vista ----------
+  const SCENE = [
+    ['tel', 'app-mappa', 'Un cittadino vede un lampione spento e apre Paesi Vivi.', 'Nessun account e nessuna registrazione: l\'app si apre sulla mappa del paese.'],
+    ['tel', 'app-categoria', 'Sceglie di cosa si tratta.', 'Dieci categorie, dalle strade all\'illuminazione. L\'app ha già verificato che si trova in paese.'],
+    ['tel', 'app-foto', 'Scatta una foto, se vuole.', 'Posizione e data vengono tolte dal file. Sul server volti e targhe vengono oscurati.'],
+    ['tel', 'app-punto', 'Indica il punto esatto sulla mappa.', 'Fuori dal confine del comune non si può segnalare.'],
+    ['tel', 'app-descrizione', 'Scrive due righe e invia, in forma anonima.', 'Si segnalano problemi, non persone: lo ricordano le regole d\'uso.'],
+    ['tel', 'app-inviata', 'Riceve un codice per seguire la segnalazione.', 'Il codice non identifica nessuno e non resta sul telefono.'],
+    ['pan', 'pan-coda', 'La segnalazione arriva nel pannello dell\'ufficio.', 'In cima c\'è il riepilogo del giorno: quante sono in ritardo, da verificare o senza assegnazione.'],
+    ['pan', 'pan-pratica', 'Un operatore la verifica e la assegna.', 'A un ufficio o a una persona, con una priorità. Decide anche quale testo compare sulla mappa pubblica.'],
+    ['pan', 'pan-escalation', 'Ogni pratica ha una scadenza.', 'Le più vecchie salgono in cima. Superata la scadenza partono gli avvisi per email.'],
+    ['pan', 'pan-risposte', 'L\'ufficio risponde al cittadino.', 'Le note interne restano tra colleghi. Ogni passaggio finisce nella cronologia.'],
+    ['tel', 'app-codice', 'Il cittadino legge la risposta con il suo codice.', 'Vede a che punto è la segnalazione, senza aver mai detto chi è.'],
+    ['tel', 'app-vicino', 'Chi passa vicino conferma se il problema c\'è ancora.', 'Le conferme lo fanno salire nella lista dell\'ufficio. Due "è sistemato" avvisano l\'operatore.'],
+  ];
+  const DURATA = 4200;
+  const percorso = document.getElementById('percorso');
+  const disp = { tel: document.getElementById('disp-tel'), pan: document.getElementById('disp-pan') };
+  const tacche = document.getElementById('tacche'), pausa = document.getElementById('percorso-pausa'), pacchetto = document.getElementById('pacchetto');
+  const fermoPerScelta = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const immagini = SCENE.map(([d, file, titolo]) => {
+    const im = document.createElement('img');
+    im.src = 'img/' + file + '.webp';
+    im.alt = '';
+    disp[d].firstElementChild.appendChild(im);
+    return im;
+  });
+  SCENE.forEach(([, , titolo], i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Scena ' + (i + 1) + ': ' + titolo);
+    b.addEventListener('click', () => { mostraScena(i); riparti(); });
+    tacche.appendChild(b);
+  });
+  let scena = -1, timer = 0, inVista = false, inPausa = fermoPerScelta;
+  tacche.style.setProperty('--durata', DURATA + 'ms');
+
+  function mostraScena(i) {
+    const prima = scena < 0 ? null : SCENE[scena][0];
+    scena = i;
+    const [d, , titolo, dettaglio] = SCENE[i];
+    immagini.forEach((im, k) => im.classList.toggle('su', k === i || (SCENE[k][0] !== d && k === ultimaDi(SCENE[k][0], i))));
+    disp.tel.classList.toggle('attesa', d !== 'tel');
+    disp.pan.classList.toggle('attesa', d !== 'pan');
+    // Il passaggio da un dispositivo all'altro: la segnalazione "viaggia" lungo il filo.
+    if (prima && prima !== d && !fermoPerScelta) {
+      pacchetto.className = '';
+      void pacchetto.offsetWidth;
+      pacchetto.className = d === 'pan' ? 'vai' : 'torna';
+    }
+    document.getElementById('scena-n').textContent = (i + 1) + ' di ' + SCENE.length;
+    document.getElementById('scena-t').textContent = titolo;
+    document.getElementById('scena-d').textContent = dettaglio;
+    [...tacche.children].forEach((b, k) => { b.className = k < i ? 'fatta' : ''; });
+    void tacche.offsetWidth;
+    tacche.children[i].className = inPausa || !inVista ? 'fatta' : 'ora';
+  }
+  /** L'ultima scena già vista sull'altro dispositivo: resta sullo sfondo, attenuata. */
+  function ultimaDi(d, fino) {
+    for (let k = fino; k >= 0; k--) if (SCENE[k][0] === d) return k;
+    return SCENE.findIndex((s) => s[0] === d);
+  }
+  function riparti() {
+    clearTimeout(timer);
+    percorso.classList.toggle('fermo', inPausa || !inVista);
+    if (inPausa || !inVista) return;
+    tacche.children[scena].className = 'ora';
+    timer = setTimeout(() => { mostraScena((scena + 1) % SCENE.length); riparti(); }, DURATA);
+  }
+  pausa.addEventListener('click', () => {
+    inPausa = !inPausa;
+    pausa.textContent = inPausa ? 'Riprendi' : 'Pausa';
+    pausa.setAttribute('aria-pressed', String(inPausa));
+    if (!inPausa) mostraScena(scena);
+    riparti();
+  });
+  if (fermoPerScelta) pausa.textContent = 'Avvia';
+  mostraScena(0);
+  // Parte quando la sezione entra nello schermo e si ferma quando esce.
+  new IntersectionObserver(([e]) => {
+    inVista = e.isIntersecting;
+    if (inVista && !inPausa) mostraScena(scena);
+    riparti();
+  }, { threshold: 0.35 }).observe(percorso);
 
   // ---------- Ingrandimento delle schermate ----------
   const lente = document.getElementById('lente'), grande = lente.querySelector('img');
