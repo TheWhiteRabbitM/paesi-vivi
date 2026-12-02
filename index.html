@@ -105,35 +105,10 @@ section { padding-block: 96px; border-top: 1px solid var(--linea); scroll-margin
 .passaggi h3::before { content: counter(s) ". "; color: var(--tenue); }
 .passaggi p { color: var(--tenue); font-size: 16px; }
 
-/* Il percorso: due dispositivi fianco a fianco; quello attivo è in primo piano, l'altro si attenua */
-.percorso { display: grid; gap: 24px; }
-.palco { display: grid; grid-template-columns: 200px 56px minmax(0, 1fr); align-items: center; padding: 28px 32px; border-radius: 28px; background: var(--campo); }
-.disp { display: grid; gap: 12px; justify-items: center; transition: opacity 500ms ease, transform 600ms var(--foglio); }
-.disp > span { font-size: 14px; color: var(--tenue); }
-.disp .schermo { width: 100%; border-radius: 26px; }
-.disp .largo { width: 100%; aspect-ratio: 1600 / 1000; position: relative; }
-.disp img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 500ms ease; }
-.disp img.su { opacity: 1; }
-.disp.attesa { opacity: .32; transform: scale(.94); }
-.filo { position: relative; height: 2px; background: repeating-linear-gradient(to right, var(--tenue) 0 4px, transparent 4px 10px); opacity: .5; }
-.filo i { position: absolute; top: -7px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(198, 241, 109, .35); opacity: 0; }
-.filo i.vai { animation: viaggio 900ms var(--foglio) forwards; }
-.filo i.torna { animation: viaggio 900ms var(--foglio) reverse forwards; }
-@keyframes viaggio { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 16px); opacity: 0; } }
-.didascalia { display: grid; gap: 6px; min-height: 118px; align-content: start; }
-.scena-n { font-size: 14px; color: var(--tenue); font-variant-numeric: tabular-nums; }
-.scena-t { font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; color: var(--inchiostro); text-wrap: balance; max-width: 30ch; }
-.scena-d { color: var(--tenue); max-width: 62ch; }
-.comandi { display: flex; align-items: center; gap: 16px; }
-.comandi > button { min-width: 96px; min-height: 44px; padding: 0 18px; border: 1px solid var(--linea); border-radius: 999px; background: transparent; color: var(--testo); font: inherit; font-weight: 500; cursor: pointer; }
-.tacche { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
-.tacche button { height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; }
-.tacche button::before { content: ""; position: absolute; left: 0; right: 0; top: 20px; height: 4px; border-radius: 4px; background: var(--linea); }
-.tacche button::after { content: ""; position: absolute; left: 0; top: 20px; height: 4px; border-radius: 4px; background: var(--inchiostro); width: 0; }
-.tacche button.fatta::after { width: 100%; }
-.tacche button.ora::after { width: 100%; transform-origin: left; animation: riempi var(--durata, 4200ms) linear forwards; }
-.percorso.fermo .tacche button.ora::after { animation-play-state: paused; }
-@keyframes riempi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* Il filmato: fondo inchiostro come il video, così i bordi non si vedono */
+.filmato { border-radius: 24px; overflow: hidden; background: #0f1a14; box-shadow: var(--ombra); outline: 1px solid var(--contorno-img); outline-offset: -1px; }
+.filmato video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0f1a14; }
+.filmato-nota { margin-top: 12px; font-size: 14px; color: var(--tenue); }
 
 /* Tutte le funzioni: si sceglie a sinistra, si guarda a destra */
 .gruppi { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
@@ -209,13 +184,7 @@ footer { border-top: 1px solid var(--linea); padding-block: 40px 56px; font-size
   .apertura, .intestazione, .pannello .coppia, .esplora { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .apertura { padding-block: 16px 64px; }
   .apertura .schermo-box { max-width: 300px; justify-self: center; width: 100%; }
-  /* Sul telefono si vede un dispositivo alla volta: quello della scena in corso. */
-  .palco { grid-template-columns: minmax(0, 1fr); padding: 20px; min-height: 0; height: 430px; align-items: center; justify-items: center; }
-  .filo { display: none; }
-  .disp { grid-area: 1 / 1; width: 100%; }
-  .disp.attesa { opacity: 0; transform: scale(.96); pointer-events: none; }
-  .disp .schermo { width: auto; height: 350px; border-radius: 20px; }
-  .didascalia { min-height: 170px; }
+  .filmato { border-radius: 16px; }
   .sequenza { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   section { padding-block: 64px; }
   .intestazione { margin-bottom: 32px; gap: 16px; }
@@ -238,9 +207,6 @@ footer { border-top: 1px solid var(--linea); padding-block: 40px 56px; font-size
   html { scroll-behavior: auto; }
   .vivo .velo { animation: none; opacity: 1; }
   .vivo .foglio { animation: none; transform: none; }
-  .disp, .disp img { transition: none; }
-  .filo i { display: none; }
-  .tacche button.ora::after { animation: none; }
 }
 </style>
 </head>
@@ -279,24 +245,13 @@ footer { border-top: 1px solid var(--linea); padding-block: 40px 56px; font-size
     <div class="riga">
       <div class="intestazione">
         <h2 id="t-come">Come funziona</h2>
-        <div class="testo"><p>Il percorso di una segnalazione, dal lampione spento visto per strada alla risposta dell'ufficio. Parte da solo: basta guardare. Il cittadino non crea un account e l'ufficio non installa nulla.</p></div>
+        <div class="testo"><p>Il percorso di una segnalazione in 50 secondi: dal lampione spento visto per strada alla risposta dell'ufficio. Il cittadino non crea un account e l'ufficio non installa nulla.</p></div>
       </div>
-      <div class="percorso" id="percorso" role="group" aria-label="Il percorso di una segnalazione, in dodici scene">
-        <div class="didascalia">
-          <p class="scena-n" id="scena-n">1 di 12</p>
-          <p class="scena-t" id="scena-t" aria-live="polite">Un cittadino vede un lampione spento e apre Paesi Vivi.</p>
-          <p class="scena-d" id="scena-d">Nessun account e nessuna registrazione: l'app si apre sulla mappa del paese.</p>
-        </div>
-        <div class="palco">
-          <div class="disp tel" id="disp-tel"><div class="schermo"></div><span>Il telefono del cittadino</span></div>
-          <div class="filo" aria-hidden="true"><i id="pacchetto"></i></div>
-          <div class="disp pan" id="disp-pan"><div class="largo"></div><span>Il pannello dell'ufficio</span></div>
-        </div>
-        <div class="comandi">
-          <button type="button" id="percorso-pausa" aria-pressed="false">Pausa</button>
-          <div class="tacche" id="tacche"></div>
-        </div>
+      <div class="filmato">
+        <video id="filmato" src="video/paesi-vivi.mp4" poster="video/copertina.jpg" width="1920" height="1080" muted loop playsinline controls preload="metadata"
+          aria-label="Filmato di 50 secondi: un cittadino segnala un lampione spento dall'app, la segnalazione arriva nel pannello dell'ufficio, viene assegnata e riceve risposta, e il cittadino legge la risposta con il suo codice."></video>
       </div>
+      <p class="filmato-nota">50 secondi, senza audio. Si avvia da solo quando è sullo schermo.</p>
     </div>
   </section>
 
@@ -519,90 +474,13 @@ footer { border-top: 1px solid var(--linea); padding-block: 40px 56px; font-size
   });
   scegliGruppo(0);
 
-  // ---------- Il percorso di una segnalazione: parte da solo quando è in vista ----------
-  const SCENE = [
-    ['tel', 'app-mappa', 'Un cittadino vede un lampione spento e apre Paesi Vivi.', 'Nessun account e nessuna registrazione: l\'app si apre sulla mappa del paese.'],
-    ['tel', 'app-categoria', 'Sceglie di cosa si tratta.', 'Dieci categorie, dalle strade all\'illuminazione. L\'app ha già verificato che si trova in paese.'],
-    ['tel', 'app-foto', 'Scatta una foto, se vuole.', 'Posizione e data vengono tolte dal file. Sul server volti e targhe vengono oscurati.'],
-    ['tel', 'app-punto', 'Indica il punto esatto sulla mappa.', 'Fuori dal confine del comune non si può segnalare.'],
-    ['tel', 'app-descrizione', 'Scrive due righe e invia, in forma anonima.', 'Si segnalano problemi, non persone: lo ricordano le regole d\'uso.'],
-    ['tel', 'app-inviata', 'Riceve un codice per seguire la segnalazione.', 'Il codice non identifica nessuno e non resta sul telefono.'],
-    ['pan', 'pan-coda', 'La segnalazione arriva nel pannello dell\'ufficio.', 'In cima c\'è il riepilogo del giorno: quante sono in ritardo, da verificare o senza assegnazione.'],
-    ['pan', 'pan-pratica', 'Un operatore la verifica e la assegna.', 'A un ufficio o a una persona, con una priorità. Decide anche quale testo compare sulla mappa pubblica.'],
-    ['pan', 'pan-escalation', 'Ogni pratica ha una scadenza.', 'Le più vecchie salgono in cima. Superata la scadenza partono gli avvisi per email.'],
-    ['pan', 'pan-risposte', 'L\'ufficio risponde al cittadino.', 'Le note interne restano tra colleghi. Ogni passaggio finisce nella cronologia.'],
-    ['tel', 'app-codice', 'Il cittadino legge la risposta con il suo codice.', 'Vede a che punto è la segnalazione, senza aver mai detto chi è.'],
-    ['tel', 'app-vicino', 'Chi passa vicino conferma se il problema c\'è ancora.', 'Le conferme lo fanno salire nella lista dell\'ufficio. Due "è sistemato" avvisano l\'operatore.'],
-  ];
-  const DURATA = 4200;
-  const percorso = document.getElementById('percorso');
-  const disp = { tel: document.getElementById('disp-tel'), pan: document.getElementById('disp-pan') };
-  const tacche = document.getElementById('tacche'), pausa = document.getElementById('percorso-pausa'), pacchetto = document.getElementById('pacchetto');
-  const fermoPerScelta = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const immagini = SCENE.map(([d, file, titolo]) => {
-    const im = document.createElement('img');
-    im.src = 'img/' + file + '.webp';
-    im.alt = '';
-    disp[d].firstElementChild.appendChild(im);
-    return im;
-  });
-  SCENE.forEach(([, , titolo], i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('aria-label', 'Scena ' + (i + 1) + ': ' + titolo);
-    b.addEventListener('click', () => { mostraScena(i); riparti(); });
-    tacche.appendChild(b);
-  });
-  let scena = -1, timer = 0, inVista = false, inPausa = fermoPerScelta;
-  tacche.style.setProperty('--durata', DURATA + 'ms');
-
-  function mostraScena(i) {
-    const prima = scena < 0 ? null : SCENE[scena][0];
-    scena = i;
-    const [d, , titolo, dettaglio] = SCENE[i];
-    immagini.forEach((im, k) => im.classList.toggle('su', k === i || (SCENE[k][0] !== d && k === ultimaDi(SCENE[k][0], i))));
-    disp.tel.classList.toggle('attesa', d !== 'tel');
-    disp.pan.classList.toggle('attesa', d !== 'pan');
-    // Il passaggio da un dispositivo all'altro: la segnalazione "viaggia" lungo il filo.
-    if (prima && prima !== d && !fermoPerScelta) {
-      pacchetto.className = '';
-      void pacchetto.offsetWidth;
-      pacchetto.className = d === 'pan' ? 'vai' : 'torna';
-    }
-    document.getElementById('scena-n').textContent = (i + 1) + ' di ' + SCENE.length;
-    document.getElementById('scena-t').textContent = titolo;
-    document.getElementById('scena-d').textContent = dettaglio;
-    [...tacche.children].forEach((b, k) => { b.className = k < i ? 'fatta' : ''; });
-    void tacche.offsetWidth;
-    tacche.children[i].className = inPausa || !inVista ? 'fatta' : 'ora';
+  // ---------- Il filmato: parte quando è sullo schermo, si ferma quando esce ----------
+  const filmato = document.getElementById('filmato');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) filmato.play().catch(() => {}); else filmato.pause();
+    }, { threshold: 0.4 }).observe(filmato);
   }
-  /** L'ultima scena già vista sull'altro dispositivo: resta sullo sfondo, attenuata. */
-  function ultimaDi(d, fino) {
-    for (let k = fino; k >= 0; k--) if (SCENE[k][0] === d) return k;
-    return SCENE.findIndex((s) => s[0] === d);
-  }
-  function riparti() {
-    clearTimeout(timer);
-    percorso.classList.toggle('fermo', inPausa || !inVista);
-    if (inPausa || !inVista) return;
-    tacche.children[scena].className = 'ora';
-    timer = setTimeout(() => { mostraScena((scena + 1) % SCENE.length); riparti(); }, DURATA);
-  }
-  pausa.addEventListener('click', () => {
-    inPausa = !inPausa;
-    pausa.textContent = inPausa ? 'Riprendi' : 'Pausa';
-    pausa.setAttribute('aria-pressed', String(inPausa));
-    if (!inPausa) mostraScena(scena);
-    riparti();
-  });
-  if (fermoPerScelta) pausa.textContent = 'Avvia';
-  mostraScena(0);
-  // Parte quando la sezione entra nello schermo e si ferma quando esce.
-  new IntersectionObserver(([e]) => {
-    inVista = e.isIntersecting;
-    if (inVista && !inPausa) mostraScena(scena);
-    riparti();
-  }, { threshold: 0.35 }).observe(percorso);
 
   // ---------- Ingrandimento delle schermate ----------
   const lente = document.getElementById('lente'), grande = lente.querySelector('img');
