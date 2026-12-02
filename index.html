@@ -28,18 +28,21 @@
   --ombra: 0 1px 2px rgba(15, 26, 20, .06), 0 10px 30px rgba(15, 26, 20, .08);
   --font: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
   --foglio: cubic-bezier(.32, .72, 0, 1);
+  --simbolo-fondo: #0f1a14; --simbolo-segno: #ffffff; --simbolo-punto: #c6f16d;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --sfondo: #0e1511; --carta: #161f19; --campo: #1c251f; --inchiostro: #eef3ed; --testo: #d5ddd6;
     --tenue: #9aa69e; --linea: rgba(238, 243, 237, .12); --contorno-img: rgba(255, 255, 255, .1);
     --ombra: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .35); color-scheme: dark;
+    --simbolo-fondo: #c6f16d; --simbolo-segno: #0f1a14; --simbolo-punto: #c6f16d;
   }
 }
 :root[data-theme="dark"] {
   --sfondo: #0e1511; --carta: #161f19; --campo: #1c251f; --inchiostro: #eef3ed; --testo: #d5ddd6;
   --tenue: #9aa69e; --linea: rgba(238, 243, 237, .12); --contorno-img: rgba(255, 255, 255, .1);
   --ombra: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .35); color-scheme: dark;
+    --simbolo-fondo: #c6f16d; --simbolo-segno: #0f1a14; --simbolo-punto: #c6f16d;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--sfondo); color: var(--testo); font-family: var(--font); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
@@ -57,8 +60,10 @@ a:focus-visible { outline: 3px solid var(--inchiostro); outline-offset: 3px; bor
 /* Barra in alto: il marchio come nell'app */
 .barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 24px; }
 .marchio { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
-.simbolo { width: 40px; height: 40px; border-radius: 50%; background: #0f1a14; display: grid; place-items: center; flex: none; }
+.simbolo { width: 40px; height: 40px; border-radius: 50%; background: var(--simbolo-fondo); display: grid; place-items: center; flex: none; }
 .simbolo svg { width: 24px; height: 24px; }
+.simbolo path { fill: var(--simbolo-segno); }
+.simbolo circle { fill: var(--simbolo-punto); }
 .marchio b { display: block; font-weight: 600; font-size: 17px; line-height: 1.2; }
 .marchio small { display: block; font-size: 13px; color: var(--tenue); }
 .barra nav { display: flex; gap: 24px; font-size: 15px; }
